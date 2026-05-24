@@ -6,7 +6,8 @@ license = "Apache-2.0"
 
 [dependencies]
 relay_rpc = { path = "../relay_rpc", features = ["cacao"] }
-reqwest = { version = "0.12.2", features = ["json"] }
+# ironclaw fork: openssl-free (rustls instead of default native-tls).
+reqwest = { version = "0.12.2", default-features = false, features = ["json", "rustls-tls"] }
 serde = "1.0"
 tokio = { version = "1.0", features = ["test-util", "macros"] }
 tracing = "0.1.40"
